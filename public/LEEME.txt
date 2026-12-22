@@ -1,0 +1,3 @@
+Aquí van las fotos del cliente.
+Sugerencia de nombres: productos/modelo-01.jpg, home/hero.jpg
+Luego se referencian como "/productos/modelo-01.jpg" en el campo `imagen` de src/data/products.ts

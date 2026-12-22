@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  /* Los grises son opacidad de negro. */
+  --color-tinta: #000000;
+  --color-papel: #ffffff;
+  --color-rule: rgba(0, 0, 0, 0.14);
+  --color-mute: rgba(0, 0, 0, 0.5);
+  --color-slot: rgba(0, 0, 0, 0.05);
+
+  --font-display: var(--font-fredoka), system-ui, sans-serif;
+  --font-sans: var(--font-fredoka), system-ui, sans-serif;
+}
+
+/* El hero resta este alto. */
+:root {
+  --alto-header: 4.4rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --alto-header: 5.9rem;
+  }
+}
+
+html {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-variation-settings: "wdth" 100;
+  font-weight: 400;
+}
+
+/* Títulos con el eje de ancho de Fredoka; 700 es el peso máximo. */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 125;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+}
+
+.display-tight {
+  font-variation-settings: "wdth" 112;
+  font-weight: 600;
+  line-height: 0.95;
+}
+
+@keyframes enfocar {
+  from {
+    filter: blur(14px);
+    opacity: 0;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+.enfocar {
+  animation: enfocar 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Entrada de las tarjetas del test. */
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.entra {
+  animation: entra 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.entra-tarjeta {
+  animation: entra 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-tinta);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enfocar,
+  .entra,
+  .entra-tarjeta {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
